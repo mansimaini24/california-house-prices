@@ -9,7 +9,7 @@ California Housing dataset from the 1990 US census, built into scikit-learn: 20,
 
 ## Approach
 1. Explored distributions, correlations and the link between income and house value.
-2. Removed outliers with the IQR rule, leaving 15,348 districts.
+2. Removed outliers with the IQR rule, leaving 16,232 districts.
 3. Split the data 80/20 into training and test sets and scaled the features.
 4. Compared a linear regression with a simple baseline that always predicts the median.
 
@@ -25,11 +25,11 @@ The model cuts the baseline's error by about 64%. Median income has the stronges
 The IQR step also removes the most expensive districts, so the model is weaker for high-end areas. A tree-based model would likely capture location better.
 
 ## Two versions of the code
-- [`original/california_housing_course_version.py`](original/california_housing_course_version.py) is the code I submitted for the course (exported from Google Colab). The results above come from it.
+- [`original/california_housing_course_version.ipynb`](original/california_housing_course_version.ipynb) is the notebook I submitted for the course, with its outputs saved. The results above come from it (baseline MSE 0.862, model MSE 0.315).
 - [`california_house_prices.ipynb`](california_house_prices.ipynb) is a cleaned-up version I wrote later. It fixes these problems in the original:
   1. The scaler was fitted on all the data before the train/test split, so the test set leaked into training. It is now fitted on the training set only.
   2. The chart's equation used a typed-in intercept (1.92) and the R² score as if it were a slope. The chart now plots predicted against actual values instead.
-  3. Outliers were removed one column at a time, so each pass changed the quartiles used for the next column. They are now removed in a single pass over all columns.
+  3. Outliers were removed one column at a time, so each pass changed the quartiles used for the next column. They are now removed in a single pass over all columns, so this version keeps a slightly different number of districts and its error figures may differ a little.
   4. The conclusion read the negative latitude coefficient as "further south". A negative latitude coefficient means values fall moving north.
 
 ## How to run
