@@ -24,6 +24,14 @@ The model cuts the baseline's error by about 64%. Median income has the stronges
 ## Limits
 The IQR step also removes the most expensive districts, so the model is weaker for high-end areas. A tree-based model would likely capture location better.
 
+## Two versions of the code
+- [`original/california_housing_course_version.py`](original/california_housing_course_version.py) is the code I submitted for the course (exported from Google Colab). The results above come from it.
+- [`california_house_prices.ipynb`](california_house_prices.ipynb) is a cleaned-up version I wrote later. It fixes these problems in the original:
+  1. The scaler was fitted on all the data before the train/test split, so the test set leaked into training. It is now fitted on the training set only.
+  2. The chart's equation used a typed-in intercept (1.92) and the R² score as if it were a slope. The chart now plots predicted against actual values instead.
+  3. Outliers were removed one column at a time, so each pass changed the quartiles used for the next column. They are now removed in a single pass over all columns.
+  4. The conclusion read the negative latitude coefficient as "further south". A negative latitude coefficient means values fall moving north.
+
 ## How to run
 Click "Open in Colab" above and choose Runtime, Run all. Or locally: `pip install -r requirements.txt`, then open `california_house_prices.ipynb`.
 
